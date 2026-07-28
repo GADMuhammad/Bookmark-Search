@@ -142,13 +142,10 @@ export function BookmarkRow({
     // Editing owns all keyboard input while active, so it never leaks up to
     // the row's own shortcut (⌘D) or the popup's global shortcut handler.
     event.stopPropagation()
-    if (event.key === "Enter") {
+    if (["Enter", "Escape"].includes(event.key)) {
       event.preventDefault()
+      if (event.key === "Escape") cancelOnBlurRef.current = true
       // Resolves via handleEditInputBlur, same path as clicking away.
-      event.currentTarget.blur()
-    } else if (event.key === "Escape") {
-      event.preventDefault()
-      cancelOnBlurRef.current = true
       event.currentTarget.blur()
     }
   }
