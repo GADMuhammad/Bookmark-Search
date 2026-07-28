@@ -46,10 +46,15 @@ export function BookmarkRow({
   const [editValue, setEditValue] = useState(bookmark.title)
   const editInputRef = useRef<HTMLInputElement>(null)
   const rowRef = useRef<HTMLAnchorElement>(null)
-  // Guards against the blur fired by React unmounting the input right after
-  // Enter/Escape already resolved the edit, so that unmount-blur doesn't
-  // re-run the commit/cancel path on top of an already-resolved edit.
-  const isClosingRef = useRef(false)
+  // handleEditInputBlur is the single place that resolves an edit (commit or
+  // cancel) and closes the input. Enter/Escape resolve by calling .blur()
+  // themselves rather than touching isEditing directly, so the input is
+  // always unfocused *before* React unmounts it — no unmount can ever
+  // trigger a second blur to guard against. This flag only distinguishes
+  // "the blur I'm about to synchronously cause via Escape should cancel"
+  // from the default (commit) — it's set immediately before, and consumed
+  // synchronously by, that same self-triggered .blur() call.
+  const cancelOnBlurRef = useRef(false)
 
   useEffect(() => {
     if (isEditing) {
@@ -121,16 +126,14 @@ export function BookmarkRow({
   }
 
   function commitEdit() {
-    isClosingRef.current = true
     setIsEditing(false)
     const trimmed = editValue.trim()
     if (trimmed && trimmed !== bookmark.title) onRename(bookmark, trimmed)
   }
 
   function cancelEdit() {
-    isClosingRef.current = true
-    setIsEditing(false)
     setEditValue(bookmark.title)
+    setIsEditing(false)
   }
 
   function handleEditInputKeyDown(
@@ -141,22 +144,20 @@ export function BookmarkRow({
     event.stopPropagation()
     if (event.key === "Enter") {
       event.preventDefault()
-      commitEdit()
+      // Resolves via handleEditInputBlur, same path as clicking away.
+      event.currentTarget.blur()
     } else if (event.key === "Escape") {
       event.preventDefault()
-      cancelEdit()
+      cancelOnBlurRef.current = true
+      event.currentTarget.blur()
     }
   }
 
   function handleEditInputBlur() {
-    // Skip the re-run if this blur was caused by Enter/Escape unmounting
-    // the input (already handled); otherwise clicking away saves, same as
-    // Enter.
-    if (isClosingRef.current) {
-      isClosingRef.current = false
-      return
-    }
-    commitEdit()
+    if (cancelOnBlurRef.current) {
+      cancelOnBlurRef.current = false
+      cancelEdit()
+    } else commitEdit()
   }
 
   return (
