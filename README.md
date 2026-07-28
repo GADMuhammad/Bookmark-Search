@@ -19,8 +19,7 @@ A fast, keyboard-first Chrome extension popup for searching your bookmarks. Buil
   - `↓` / `↑` — move focus to the next/previous result, same as `Tab` / `Shift+Tab`, wrapping around at the first and last item.
   - `⌘D` / `Ctrl+D` — delete the focused result (with a confirmation prompt), same as clicking its delete button.
   - `Backspace` — instantly returns focus to the search input, no matter where focus currently is in the popup.
-- **Smart tab reuse** — opening a bookmark reuses the current tab if it's an empty new tab, or opens a new tab alongside your existing one if you're al
-  ready browsing a site, so you never lose your place.
+- **Smart tab reuse** — opening a bookmark reuses the current tab if it's an empty new tab, or opens a new tab alongside your existing one if you're already browsing a site, so you never lose your place.
 - **Real favicons** — pulled via Chrome's extension favicon API, with a clean fallback icon if one fails to load.
 - **Delete bookmarks in place** — hover a result to reveal a delete button in place of its favicon, or focus it and press `⌘D` / `Ctrl+D`.
 - **Rename bookmarks in place** — hold `⌘` / `Ctrl` while hovering a result to reveal an edit button in place of its favicon (or just focus it and press `⌘E` / `Ctrl+E`); its title turns into a text field — press `Enter` or click away to save, or `Esc` to discard and keep the previous title.
