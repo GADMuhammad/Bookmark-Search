@@ -48,7 +48,7 @@ export function BookmarkRow({
   const rowRef = useRef<HTMLAnchorElement>(null)
   // Guards against the blur fired by React unmounting the input right after
   // Enter/Escape already resolved the edit, so that unmount-blur doesn't
-  // re-run the discard path on top of an already-committed/-cancelled edit.
+  // re-run the commit/cancel path on top of an already-resolved edit.
   const isClosingRef = useRef(false)
 
   useEffect(() => {
@@ -149,13 +149,14 @@ export function BookmarkRow({
   }
 
   function handleEditInputBlur() {
-    // Skip the discard if this blur was caused by Enter/Escape unmounting
-    // the input (already handled); otherwise clicking away discards.
+    // Skip the re-run if this blur was caused by Enter/Escape unmounting
+    // the input (already handled); otherwise clicking away saves, same as
+    // Enter.
     if (isClosingRef.current) {
       isClosingRef.current = false
       return
     }
-    cancelEdit()
+    commitEdit()
   }
 
   return (
