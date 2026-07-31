@@ -145,6 +145,13 @@ export default function popup() {
         return
       }
 
+      if (event.key === "Escape" && hasQuery) {
+        event.preventDefault()
+        setQuery("")
+        inputRef.current?.focus()
+        return
+      }
+
       // navigation using up and down btns:
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         const focusable = Array.from(
