@@ -1,6 +1,6 @@
 {
-  "name": "bookmark-search",
-  "displayName": "Bookmark search",
+  "name": "bookmarks-finder",
+  "displayName": "Bookmarks Finder",
   "version": "1.0.1",
   "description": "A minimal and lightning-fast bookmark search extension with a beautiful frosted-glass UI.",
   "author": "Muhammad Gad",
