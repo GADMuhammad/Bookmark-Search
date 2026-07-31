@@ -1,7 +1,7 @@
 {
   "name": "bookmark-search",
   "displayName": "Bookmark search",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "description": "A minimal and lightning-fast bookmark search extension with a beautiful frosted-glass UI.",
   "author": "Muhammad Gad",
   "scripts": {
