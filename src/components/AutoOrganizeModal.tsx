@@ -175,7 +175,7 @@ export function AutoOrganizeModal({
 
         <p className="bm-modal-warning">
           Review the new layout before applying. Action will reorganize folders
-          immediately.
+          immediately. This action cannot be undone.
         </p>
 
         <div className="bm-modal-actions">

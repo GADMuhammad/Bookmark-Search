@@ -210,7 +210,7 @@ const CATEGORY_RULES: CategoryRule[] = [
       "technology",
       "برمجة",
       "مبرمج",
-      "مكتبة"
+      "مكتبة برمجية"
     ],
     contextual: [
       "code",
@@ -294,7 +294,18 @@ const CATEGORY_RULES: CategoryRule[] = [
       "zerotomastery.io",
       "cambly.com",
       "maximilian-schwarzmueller.com",
-      "jonas.io"
+      "jonas.io",
+      "domestika.org",
+      "creativelive.com",
+      "tutsplus.com",
+      "schoolofmotion.com",
+      "thefutur.com",
+      "drawabox.com",
+      "proko.com",
+      "interaction-design.org",
+      "cgmasteracademy.com",
+      "behance.net",
+      "dribbble.com"
     ],
     keywords: [
       "course",
@@ -304,6 +315,14 @@ const CATEGORY_RULES: CategoryRule[] = [
       "learn",
       "learning",
       "design",
+      "graphic design",
+      "illustration",
+      "typography",
+      "branding",
+      "photoshop",
+      "illustrator",
+      "motion design",
+      "digital art",
       "academy",
       "education",
       "university",
@@ -318,29 +337,24 @@ const CATEGORY_RULES: CategoryRule[] = [
       "أكاديمي",
       "ادرس",
       "الدراسة",
+      "تصميم جرافيك",
+      "تصميم",
+      "رسم",
       "كورس"
     ],
-    contextual: ["lecture", "quiz", "certificate", "module", "شرح"]
+    contextual: ["lecture", "quiz", "certificate", "module", "drawing", "شرح"]
   },
   {
     category: "Productivity & Tools",
     domains: [
       "notion.so",
+      "notion.com",
       "trello.com",
       "asana.com",
       "slack.com",
       "todoist.com",
       "clickup.com",
       "airtable.com",
-      "calendar.google.com",
-      "docs.google.com",
-      "drive.google.com",
-      "sheets.google.com",
-      "slides.google.com",
-      "keep.google.com",
-      "meet.google.com",
-      "mail.google.com",
-      "gmail.com",
       "outlook.com",
       "office.com",
       "onedrive.live.com",
@@ -373,12 +387,14 @@ const CATEGORY_RULES: CategoryRule[] = [
   },
   {
     category: "Google Products",
-    // A single "google.com" entry is enough — domainMatchesRule already
-    // matches any *.google.com subdomain via endsWith(".google.com"), and
-    // earlier, more specific rules (Productivity's docs/drive/gmail,
-    // Courses' scholar, Developer Tools' cloud/firebase) still win ties
-    // since CATEGORY_RULES is scored in array order.
-    domains: ["google.com"],
+    // "google.com" alone covers every *.google.com subdomain (Docs, Drive,
+    // mail.google.com, Sheets, Slides, Keep, Meet, Calendar, Maps,
+    // Translate, Gemini, Photos, Play, ...) via domainMatchesRule's
+    // endsWith(".google.com") check. gmail.com is a separate apex domain
+    // so it's listed explicitly. Earlier, more specific rules (Courses'
+    // scholar.google.com, Developer Tools' cloud/firebase.google.com)
+    // still win ties since CATEGORY_RULES is scored in array order.
+    domains: ["google.com", "gmail.com"],
     keywords: [
       "google maps",
       "google translate",
