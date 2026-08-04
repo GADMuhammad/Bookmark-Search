@@ -299,6 +299,7 @@ const CATEGORY_RULES: CategoryRule[] = [
       "creativelive.com",
       "tutsplus.com",
       "schoolofmotion.com",
+      "gd-workshop.com",
       "thefutur.com",
       "drawabox.com",
       "proko.com",
@@ -314,6 +315,7 @@ const CATEGORY_RULES: CategoryRule[] = [
       "lesson",
       "learn",
       "learning",
+      "graphic",
       "design",
       "graphic design",
       "illustration",
@@ -338,6 +340,7 @@ const CATEGORY_RULES: CategoryRule[] = [
       "ادرس",
       "الدراسة",
       "تصميم جرافيك",
+      "جرافيك",
       "تصميم",
       "رسم",
       "كورس"
@@ -595,7 +598,7 @@ const CATEGORY_RULES: CategoryRule[] = [
       "jumia.com",
       "shopify.com"
     ],
-    keywords: ["shop", "store", "cart", "deal", "buy", "تسوق", "متجر", "محل"],
+    keywords: ["store", "cart", "deal", "buy", "تسوق", "متجر", "محل"],
     contextual: ["discount", "sale", "order", "delivery", "price", "شحن"]
   },
   {
