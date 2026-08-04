@@ -332,21 +332,12 @@ const CATEGORY_RULES: CategoryRule[] = [
   },
   {
     category: "Google Products",
-    domains: [
-      "google.com",
-      "maps.google.com",
-      "translate.google.com",
-      "gemini.google.com",
-      "photos.google.com",
-      "news.google.com",
-      "play.google.com",
-      "chrome.google.com",
-      "fonts.google.com",
-      "one.google.com",
-      "pay.google.com",
-      "earth.google.com",
-      "myaccount.google.com"
-    ],
+    // A single "google.com" entry is enough — domainMatchesRule already
+    // matches any *.google.com subdomain via endsWith(".google.com"), and
+    // earlier, more specific rules (Productivity's docs/drive/gmail,
+    // Courses' scholar, Developer Tools' cloud/firebase) still win ties
+    // since CATEGORY_RULES is scored in array order.
+    domains: ["google.com"],
     keywords: [
       "google maps",
       "google translate",
