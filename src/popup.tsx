@@ -1,8 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 
+import { AutoOrganizeModal } from "~components/AutoOrganizeModal"
+import { AutoOrganizeRow } from "~components/AutoOrganizeRow"
 import { BookmarkRow } from "~components/BookmarkRow"
 import { GoogleFallbackRow } from "~components/GoogleFallbackRow"
 import { SearchBar } from "~components/SearchBar"
+import {
+  runAutoOrganizeDryRun,
+  type AutoOrganizeDryRunResult
+} from "~lib/autoOrganize"
+import { applyAutoOrganize } from "~lib/autoOrganizeApply"
 import {
   deleteBookmark,
   loadBookmarks,
@@ -11,7 +18,11 @@ import {
 } from "~lib/bookmarks"
 import { getDomain } from "~lib/favicon"
 import { bestFuzzyScore } from "~lib/fuzzy"
-import { isShortcutModifierPressed, shortcutLabel } from "~lib/platform"
+import {
+  isShortcutModifierPressed,
+  shiftShortcutLabel,
+  shortcutLabel
+} from "~lib/platform"
 import { getSelectedText } from "~lib/selection"
 import { openUrl } from "~lib/tabs"
 
@@ -23,6 +34,10 @@ export default function popup() {
   const [bookmarks, setBookmarks] = useState<Bookmark[]>([])
   const [query, setQuery] = useState("")
   const [modifierHeld, setModifierHeld] = useState(false)
+  const [organizeState, setOrganizeState] = useState<{
+    result: AutoOrganizeDryRunResult
+    isApplying: boolean
+  } | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -45,7 +60,10 @@ export default function popup() {
     function handleMessage(message: { type?: string }) {
       if (message?.type !== "edit-focused-bookmark") return
       const active = document.activeElement
-      if (active instanceof HTMLElement && active.classList.contains("bm-row")) {
+      if (
+        active instanceof HTMLElement &&
+        active.classList.contains("bm-row")
+      ) {
         active.dispatchEvent(new CustomEvent("bm:start-edit"))
       }
     }
@@ -64,6 +82,26 @@ export default function popup() {
       prev.map((b) => (b.id === bookmark.id ? { ...b, title } : b))
     )
     await updateBookmarkTitle(bookmark.id, title)
+  }
+
+  async function handleTriggerAutoOrganize() {
+    if (organizeState) return
+    const result = await runAutoOrganizeDryRun()
+    if (result.totalProcessedCount === 0) return
+    setOrganizeState({ result, isApplying: false })
+  }
+
+  async function handleConfirmAutoOrganize() {
+    if (!organizeState || organizeState.isApplying) return
+    setOrganizeState({ ...organizeState, isApplying: true })
+    await applyAutoOrganize(organizeState.result)
+    setOrganizeState(null)
+    loadBookmarks().then(setBookmarks)
+  }
+
+  function handleCancelAutoOrganize() {
+    if (organizeState?.isApplying) return
+    setOrganizeState(null)
   }
 
   // Tracks whether the shortcut modifier (⌘ on Mac, Ctrl elsewhere) is
@@ -180,6 +218,17 @@ export default function popup() {
         return
       }
 
+      if (
+        isShortcutModifierPressed(event) &&
+        event.shiftKey &&
+        !event.altKey &&
+        event.key.toLowerCase() === "o"
+      ) {
+        event.preventDefault()
+        handleTriggerAutoOrganize()
+        return
+      }
+
       if (!isShortcutModifierPressed(event) || event.shiftKey || event.altKey) {
         return
       }
@@ -201,7 +250,7 @@ export default function popup() {
 
     window.addEventListener("keydown", handleKeyDown)
     return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [filteredBookmarks, hasQuery, googleSearchUrl])
+  }, [filteredBookmarks, hasQuery, googleSearchUrl, organizeState])
 
   return (
     <div className="bm-stage">
@@ -257,12 +306,28 @@ export default function popup() {
           )}
         </div>
 
-        <GoogleFallbackRow
-          query={query.trim()}
-          shortcutLabel={googleShortcut}
-          hasQuery={hasQuery}
-          onOpen={() => openUrl(googleSearchUrl)}
-        />
+        {modifierHeld ? (
+          <AutoOrganizeRow
+            shortcutLabel={shiftShortcutLabel("O")}
+            onTrigger={handleTriggerAutoOrganize}
+          />
+        ) : (
+          <GoogleFallbackRow
+            query={query.trim()}
+            shortcutLabel={googleShortcut}
+            hasQuery={hasQuery}
+            onOpen={() => openUrl(googleSearchUrl)}
+          />
+        )}
+
+        {organizeState && (
+          <AutoOrganizeModal
+            result={organizeState.result}
+            isApplying={organizeState.isApplying}
+            onConfirm={handleConfirmAutoOrganize}
+            onCancel={handleCancelAutoOrganize}
+          />
+        )}
       </div>
     </div>
   )

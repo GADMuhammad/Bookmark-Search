@@ -483,3 +483,184 @@
   display: flex;
   opacity: 0.5;
 }
+
+// --- Auto-Organize row (swaps in place of the Google row on modifier-hold) ---
+
+.bm-organize-accent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--bm-edit);
+}
+
+.bm-organize-row .bm-google-chip {
+  color: var(--bm-edit);
+}
+
+// --- Auto-Organize preview modal ----------------------------------------
+
+.bm-modal-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.28);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+.bm-modal {
+  width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  border-radius: 16px;
+  padding: 18px;
+  background: var(--bm-container-bg);
+  backdrop-filter: var(--bm-blur);
+  -webkit-backdrop-filter: var(--bm-blur);
+  border: 1px solid var(--bm-border);
+  box-shadow: var(--bm-shadow);
+  color: var(--bm-text);
+}
+
+.bm-modal-title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.bm-modal-subtitle {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: var(--bm-muted);
+}
+
+.bm-modal-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 12px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.bm-modal-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 500;
+
+  &:hover {
+    background: var(--bm-row-hover);
+  }
+}
+
+.bm-modal-group-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bm-modal-group-count {
+  flex: none;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: var(--bm-badge-bg);
+  color: var(--bm-badge-text);
+}
+
+.bm-modal-duplicates {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  color: var(--bm-edit);
+}
+
+.bm-modal-warning {
+  margin: 0 0 16px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--bm-muted);
+}
+
+.bm-modal-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.bm-modal-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--bm-divider);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    opacity 0.15s ease;
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+}
+
+.bm-modal-btn--ghost {
+  background: var(--bm-badge-bg);
+  color: var(--bm-text);
+
+  &:hover:not(:disabled) {
+    background: var(--bm-row-hover);
+  }
+}
+
+.bm-modal-btn--primary {
+  background: var(--bm-edit);
+  border-color: var(--bm-edit);
+  color: #fff;
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+}
+
+.bm-spinner {
+  -webkit-animation: bm-spin 0.8s linear infinite;
+  animation: bm-spin 0.8s linear infinite;
+}
+
+@-webkit-keyframes bm-spin {
+  to {
+    -webkit-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bm-spin {
+  to {
+    -webkit-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
