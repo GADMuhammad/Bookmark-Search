@@ -1,14 +1,42 @@
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 
-import type { AutoOrganizeDryRunResult } from "~lib/autoOrganize"
+import type { AutoOrganizeDryRunResult, ProposedItem } from "~lib/autoOrganize"
+import { getDomain, getFaviconUrl } from "~lib/favicon"
 
-import { SpinnerIcon } from "./icons"
+import { ChevronRightIcon, FaviconFallbackIcon, SpinnerIcon } from "./icons"
 
 interface AutoOrganizeModalProps {
   result: AutoOrganizeDryRunResult
   isApplying: boolean
   onConfirm: () => void
   onCancel: () => void
+}
+
+function ExpandedItemRow({ item }: { item: ProposedItem }) {
+  const [iconFailed, setIconFailed] = useState(false)
+
+  return (
+    <div className="bm-modal-item">
+      <span className="bm-modal-item-favicon">
+        {iconFailed ? (
+          <FaviconFallbackIcon />
+        ) : (
+          <img
+            className="bm-modal-item-favicon-img"
+            src={getFaviconUrl(item.url)}
+            alt=""
+            onError={() => setIconFailed(true)}
+          />
+        )}
+      </span>
+      <span className="bm-modal-item-text">
+        <span className="bm-modal-item-title" dir="auto">
+          {item.title}
+        </span>
+        <span className="bm-modal-item-domain">{getDomain(item.url)}</span>
+      </span>
+    </div>
+  )
 }
 
 export function AutoOrganizeModal({
@@ -18,6 +46,9 @@ export function AutoOrganizeModal({
   onCancel
 }: AutoOrganizeModalProps) {
   const confirmButtonRef = useRef<HTMLButtonElement>(null)
+  const [expandedCategories, setExpandedCategories] = useState<Set<string>>(
+    new Set()
+  )
 
   useEffect(() => {
     confirmButtonRef.current?.focus()
@@ -28,6 +59,16 @@ export function AutoOrganizeModal({
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if (isApplying) return
+
+      // A focused category toggle owns Enter/Space itself (native <button>
+      // activation expands/collapses it) — don't let that also confirm/cancel
+      // the whole modal underneath it.
+      if (
+        (event.target as HTMLElement | null)?.closest(".bm-modal-group-toggle")
+      ) {
+        return
+      }
+
       if (event.key === "Enter" && keptCount > 0) {
         event.preventDefault()
         event.stopPropagation()
@@ -47,6 +88,15 @@ export function AutoOrganizeModal({
     (sum, group) => sum + group.items.length,
     0
   )
+
+  function toggleCategory(category: string) {
+    setExpandedCategories((prev) => {
+      const next = new Set(prev)
+      if (next.has(category)) next.delete(category)
+      else next.add(category)
+      return next
+    })
+  }
 
   return (
     <div
@@ -68,12 +118,37 @@ export function AutoOrganizeModal({
         </p>
 
         <div className="bm-modal-groups">
-          {result.groups.map((group) => (
-            <div key={group.category} className="bm-modal-group">
-              <span className="bm-modal-group-name">📁 {group.category}</span>
-              <span className="bm-modal-group-count">{group.items.length}</span>
-            </div>
-          ))}
+          {result.groups.map((group) => {
+            const isExpanded = expandedCategories.has(group.category)
+            return (
+              <div key={group.category} className="bm-modal-group">
+                <button
+                  type="button"
+                  className="bm-modal-group-toggle"
+                  aria-expanded={isExpanded}
+                  onClick={() => toggleCategory(group.category)}>
+                  <span
+                    className={`bm-modal-group-chevron${isExpanded ? " bm-modal-group-chevron--expanded" : ""}`}>
+                    <ChevronRightIcon />
+                  </span>
+                  <span className="bm-modal-group-name">
+                    📁 {group.category}
+                  </span>
+                  <span className="bm-modal-group-count">
+                    {group.items.length}
+                  </span>
+                </button>
+
+                {isExpanded && (
+                  <div className="bm-modal-group-items">
+                    {group.items.map((item) => (
+                      <ExpandedItemRow key={item.id} item={item} />
+                    ))}
+                  </div>
+                )}
+              </div>
+            )
+          })}
         </div>
 
         {result.duplicatesCount > 0 && (
