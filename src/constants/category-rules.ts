@@ -210,7 +210,8 @@ const CATEGORY_RULES: CategoryRule[] = [
       "technology",
       "برمجة",
       "مبرمج",
-      "مكتبة برمجية"
+      "مكتبة برمجية",
+      "Chrome Extension"
     ],
     contextual: [
       "code",
@@ -234,7 +235,8 @@ const CATEGORY_RULES: CategoryRule[] = [
       "utility",
       "دالة",
       "كود",
-      "أداة"
+      "أداة",
+      "Chrome Extension"
     ]
   },
   {
@@ -256,7 +258,8 @@ const CATEGORY_RULES: CategoryRule[] = [
       "grok.com",
       "x.ai",
       "mistral.ai",
-      "deepseek.com"
+      "deepseek.com",
+      "paperpal.com"
     ],
     keywords: [
       "chatgpt",
@@ -267,6 +270,8 @@ const CATEGORY_RULES: CategoryRule[] = [
       "midjourney",
       "chatbot",
       "llm",
+      "grammar checker",
+      "writing assistant",
       "ذكاء اصطناعي"
     ],
     contextual: ["prompt", "assistant", "generative"]
@@ -598,8 +603,16 @@ const CATEGORY_RULES: CategoryRule[] = [
       "jumia.com",
       "shopify.com"
     ],
-    keywords: ["store", "cart", "deal", "buy", "تسوق", "متجر", "محل"],
-    contextual: ["discount", "sale", "order", "delivery", "price", "شحن"]
+    keywords: ["store", "cart", "deal", "buy", "تسوق", "متجر", "محل", "shop"],
+    contextual: [
+      "discount",
+      "sale",
+      "order",
+      "delivery",
+      "price",
+      "شحن",
+      "shop"
+    ]
   },
   {
     category: "Finance & Business",
