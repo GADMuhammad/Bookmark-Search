@@ -69,17 +69,43 @@ const CATEGORY_RULES: CategoryRule[] = [
     domains: [
       "github.com",
       "gitlab.com",
+      "bitbucket.org",
       "stackoverflow.com",
+      "stackexchange.com",
       "npmjs.com",
       "developer.mozilla.org",
+      "w3schools.com",
       "vercel.com",
       "netlify.com",
       "dev.to",
       "codesandbox.io",
+      "codepen.io",
+      "jsfiddle.net",
       "replit.com",
+      "leetcode.com",
+      "hackerrank.com",
       "docker.com",
       "postman.com",
-      "figma.com"
+      "figma.com",
+      "chatgpt.com",
+      "openai.com",
+      "claude.ai",
+      "anthropic.com",
+      "python.org",
+      "nodejs.org",
+      "php.net",
+      "mongodb.com",
+      "firebase.google.com",
+      "supabase.com",
+      "cloudflare.com",
+      "digitalocean.com",
+      "heroku.com",
+      "render.com",
+      "aws.amazon.com",
+      "cloud.google.com",
+      "azure.microsoft.com",
+      "atlassian.com",
+      "jira.com"
     ],
     keywords: [
       "react",
@@ -95,6 +121,11 @@ const CATEGORY_RULES: CategoryRule[] = [
       "npm",
       "backend",
       "frontend",
+      "database",
+      "sql",
+      "ai",
+      "chatbot",
+      "machine learning",
       "برمجة",
       "مبرمج"
     ],
@@ -105,6 +136,9 @@ const CATEGORY_RULES: CategoryRule[] = [
       "framework",
       "library",
       "terminal",
+      "server",
+      "hosting",
+      "cloud",
       "دالة",
       "كود"
     ]
@@ -120,7 +154,11 @@ const CATEGORY_RULES: CategoryRule[] = [
       "skillshare.com",
       "udacity.com",
       "freecodecamp.org",
-      "codecademy.com"
+      "codecademy.com",
+      "brilliant.org",
+      "duolingo.com",
+      "masterclass.com",
+      "scholar.google.com"
     ],
     keywords: [
       "course",
@@ -144,8 +182,24 @@ const CATEGORY_RULES: CategoryRule[] = [
       "clickup.com",
       "airtable.com",
       "calendar.google.com",
+      "docs.google.com",
+      "drive.google.com",
+      "sheets.google.com",
+      "slides.google.com",
+      "keep.google.com",
+      "meet.google.com",
+      "mail.google.com",
+      "gmail.com",
+      "outlook.com",
+      "office.com",
+      "onedrive.live.com",
+      "dropbox.com",
+      "canva.com",
+      "miro.com",
+      "monday.com",
       "evernote.com",
-      "zoom.us"
+      "zoom.us",
+      "teams.microsoft.com"
     ],
     keywords: [
       "productivity",
@@ -153,6 +207,10 @@ const CATEGORY_RULES: CategoryRule[] = [
       "calendar",
       "notes",
       "meeting",
+      "spreadsheet",
+      "presentation",
+      "document",
+      "email",
       "إنتاجية",
       "مهام"
     ],
@@ -170,10 +228,25 @@ const CATEGORY_RULES: CategoryRule[] = [
       "reddit.com",
       "pinterest.com",
       "snapchat.com",
-      "threads.net"
+      "threads.net",
+      "whatsapp.com",
+      "telegram.org",
+      "discord.com",
+      "messenger.com",
+      "tumblr.com",
+      "mastodon.social",
+      "quora.com"
     ],
-    keywords: ["social media", "profile", "feed", "followers", "تواصل اجتماعي"],
-    contextual: ["share", "community", "follow", "دردشة"]
+    keywords: [
+      "social media",
+      "profile",
+      "feed",
+      "followers",
+      "chat",
+      "message",
+      "تواصل اجتماعي"
+    ],
+    contextual: ["share", "community", "follow", "group", "دردشة"]
   },
   {
     category: "Media & Entertainment",
@@ -185,7 +258,16 @@ const CATEGORY_RULES: CategoryRule[] = [
       "hulu.com",
       "disneyplus.com",
       "soundcloud.com",
-      "primevideo.com"
+      "primevideo.com",
+      "imdb.com",
+      "vimeo.com",
+      "hbomax.com",
+      "max.com",
+      "crunchyroll.com",
+      "deezer.com",
+      "anghami.com",
+      "shahid.net",
+      "tv.apple.com"
     ],
     keywords: [
       "video",
@@ -193,6 +275,8 @@ const CATEGORY_RULES: CategoryRule[] = [
       "music",
       "stream",
       "series",
+      "anime",
+      "podcast",
       "فيلم",
       "مسلسل",
       "اغاني"
@@ -204,13 +288,31 @@ const CATEGORY_RULES: CategoryRule[] = [
     domains: [
       "medium.com",
       "wikipedia.org",
+      "wikihow.com",
+      "britannica.com",
       "nytimes.com",
+      "theguardian.com",
       "bbc.com",
+      "cnn.com",
+      "reuters.com",
+      "forbes.com",
+      "techcrunch.com",
+      "wired.com",
       "substack.com",
       "goodreads.com",
-      "arxiv.org"
+      "arxiv.org",
+      "jstor.org"
     ],
-    keywords: ["article", "blog", "research", "book", "مقال", "كتاب"],
+    keywords: [
+      "article",
+      "blog",
+      "research",
+      "book",
+      "news",
+      "magazine",
+      "مقال",
+      "كتاب"
+    ],
     contextual: ["read", "story", "journal", "paper", "قراءة"]
   },
   {
@@ -222,11 +324,21 @@ const CATEGORY_RULES: CategoryRule[] = [
       "etsy.com",
       "noon.com",
       "shein.com",
+      "temu.com",
       "walmart.com",
+      "target.com",
+      "bestbuy.com",
+      "costco.com",
+      "ikea.com",
+      "wayfair.com",
+      "zara.com",
+      "hm.com",
+      "nike.com",
+      "jumia.com",
       "shopify.com"
     ],
-    keywords: ["shop", "store", "cart", "deal", "تسوق", "متجر"],
-    contextual: ["discount", "sale", "order", "delivery", "شحن"]
+    keywords: ["shop", "store", "cart", "deal", "buy", "تسوق", "متجر"],
+    contextual: ["discount", "sale", "order", "delivery", "price", "شحن"]
   },
   {
     category: "Finance & Business",
@@ -234,10 +346,22 @@ const CATEGORY_RULES: CategoryRule[] = [
       "paypal.com",
       "stripe.com",
       "chase.com",
+      "bankofamerica.com",
+      "wellsfargo.com",
       "coinbase.com",
       "binance.com",
       "wise.com",
-      "mint.com"
+      "revolut.com",
+      "venmo.com",
+      "mint.com",
+      "robinhood.com",
+      "fidelity.com",
+      "vanguard.com",
+      "quickbooks.intuit.com",
+      "xero.com",
+      "bloomberg.com",
+      "wsj.com",
+      "cnbc.com"
     ],
     keywords: [
       "finance",
@@ -245,6 +369,8 @@ const CATEGORY_RULES: CategoryRule[] = [
       "budget",
       "invest",
       "bank",
+      "loan",
+      "credit",
       "مالية",
       "استثمار"
     ],
