@@ -83,7 +83,12 @@ export function BookmarkRow({
   // for example if we have a google bookmark in path: (folder1 >> folder2 >> google.com)
   // we only need (folder2 • google.com)
   const immediateFolder = bookmark.folderPath.at(-1)
-  const subtitle = immediateFolder ? `${immediateFolder} • ${domain}` : domain
+  // "Uncategorized" is Auto-Organize's catch-all fallback folder (see
+  // category-rules.ts) — it carries no real information, so treat it like
+  // having no folder at all rather than showing a redundant label.
+  const showFolder =
+    Boolean(immediateFolder) && immediateFolder !== "Uncategorized"
+  const subtitle = showFolder ? `${immediateFolder} • ${domain}` : domain
 
   function performDelete(triggerElement: HTMLElement) {
     const confirmed = window.confirm(deleteConfirmMessage(bookmark.title))

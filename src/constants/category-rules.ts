@@ -7,6 +7,7 @@ export type CategoryType =
   | "Social Media"
   | "Courses & Learning"
   | "Developer Tools"
+  | "AI Platforms"
   | "Productivity & Tools"
   | "Google Products"
   | "Jobs & Career"
@@ -21,6 +22,7 @@ export type CategoryType =
 // see autoOrganize.ts).
 export const CATEGORY_ORDER: Exclude<CategoryType, "Uncategorized">[] = [
   "Developer Tools",
+  "AI Platforms",
   "Courses & Learning",
   "Productivity & Tools",
   "Google Products",
@@ -95,10 +97,6 @@ const CATEGORY_RULES: CategoryRule[] = [
       "docker.com",
       "postman.com",
       "figma.com",
-      "chatgpt.com",
-      "openai.com",
-      "claude.ai",
-      "anthropic.com",
       "python.org",
       "nodejs.org",
       "php.net",
@@ -142,7 +140,6 @@ const CATEGORY_RULES: CategoryRule[] = [
       "fontawesome.com",
       "color-hex.com",
       "vercel.app",
-      "claude.com",
       "bun.sh",
       "raycast.com",
       "crxjs.dev",
@@ -157,6 +154,8 @@ const CATEGORY_RULES: CategoryRule[] = [
     ],
     keywords: [
       "react",
+      "HTML",
+      "CSS",
       "typescript",
       "javascript",
       "tailwind",
@@ -171,8 +170,6 @@ const CATEGORY_RULES: CategoryRule[] = [
       "frontend",
       "database",
       "sql",
-      "ai",
-      "chatbot",
       "CS50",
       "frontend",
       "backend",
@@ -213,8 +210,7 @@ const CATEGORY_RULES: CategoryRule[] = [
       "technology",
       "برمجة",
       "مبرمج",
-      "مكتبة",
-      "ذكاء اصطناعي"
+      "مكتبة"
     ],
     contextual: [
       "code",
@@ -240,6 +236,40 @@ const CATEGORY_RULES: CategoryRule[] = [
       "كود",
       "أداة"
     ]
+  },
+  {
+    category: "AI Platforms",
+    domains: [
+      "chatgpt.com",
+      "openai.com",
+      "claude.ai",
+      "claude.com",
+      "anthropic.com",
+      "gemini.google.com",
+      "bard.google.com",
+      "perplexity.ai",
+      "poe.com",
+      "character.ai",
+      "huggingface.co",
+      "midjourney.com",
+      "copilot.microsoft.com",
+      "grok.com",
+      "x.ai",
+      "mistral.ai",
+      "deepseek.com"
+    ],
+    keywords: [
+      "chatgpt",
+      "gemini",
+      "claude",
+      "copilot",
+      "perplexity",
+      "midjourney",
+      "chatbot",
+      "llm",
+      "ذكاء اصطناعي"
+    ],
+    contextual: ["prompt", "assistant", "generative"]
   },
   {
     category: "Courses & Learning",
@@ -273,6 +303,7 @@ const CATEGORY_RULES: CategoryRule[] = [
       "lesson",
       "learn",
       "learning",
+      "design",
       "academy",
       "education",
       "university",
@@ -509,6 +540,7 @@ const CATEGORY_RULES: CategoryRule[] = [
       "fatwa",
       "hadith",
       "الشيخ",
+      "للشيخ",
       "قرآن",
       "القرآن",
       "إسلامي",
