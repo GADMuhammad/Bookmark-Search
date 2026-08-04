@@ -29,6 +29,13 @@ A fast, keyboard-first Chrome extension popup for searching your bookmarks. Buil
 - **RTL support** — Arabic bookmark titles are detected automatically and the row flips to right-aligned, `dir="rtl"` layout.
 - **Automatic theming** — light/dark mode follows `prefers-color-scheme`; there's no manual toggle.
 - **🎨 Premium Glassmorphism UI:** Seamless auto-switching dark/light theme driven natively by `prefers-color-scheme`. Implements a frosted-glass look with dynamic blurs (`blur(24px)`) and ambient glow backdrops.
+- **🗂️ Auto-Organize Bookmarks** — a local, deterministic Weighted Scoring Engine sorts your whole bookmark library into real Chrome folders by category (Developer Tools, AI Platforms, Courses & Learning, Productivity & Tools, Google Products, Jobs & Career, Social Media, Media & Entertainment, Reading & Knowledge, Religious, Shopping & E-Commerce, Finance & Business, or Uncategorized as a fallback). No network calls, no AI model — just domain and keyword rules, with Arabic-aware normalization (diacritics, أ/إ/آ/ا, ة/ه, ي/ى variants all fold to one canonical form).
+  - Hold `⌘` / `Ctrl` over the footer to swap the "Search Google" row for **Auto-Organize Bookmarks**, or trigger it directly with `⌘⇧O` / `Ctrl+Shift+O`.
+  - Everything runs in memory first: a preview modal shows the proposed folder breakdown with live counts, flags duplicate links that will be merged, and lets you expand any one category at a time to see exactly which bookmarks are going where before anything changes.
+  - Nothing touches your bookmarks until you press **Confirm & Apply** (`Enter`) — `Esc` or Cancel discards the preview with no changes made. There's no undo once you apply.
+  - Duplicate bookmarks (same URL, ignoring `www.`, trailing slash, and case) are merged down to a single canonical entry.
+  - Category folders are created directly under the Bookmarks Bar; folders left empty once their bookmarks are moved out are cleaned up automatically.
+  - Safe for large libraries — bookmark moves happen in batches of 20 instead of firing hundreds of concurrent Chrome API calls at once.
 
 ## Getting started
 
@@ -59,8 +66,11 @@ Outputs an unpacked, production-ready build to `build/chrome-mv3-prod`. Use `pnp
 src/
   popup.tsx              Extension popup entry point
   background.ts          Service worker (handles the ⌘E / Ctrl+E launcher shortcut)
-  components/             UI components (SearchBar, BookmarkRow, GoogleFallbackRow, icons)
-  lib/                     bookmarks.ts, favicon.ts, tabs.ts, platform.ts, rtl.ts, selection.ts
+  components/             UI components (SearchBar, BookmarkRow, GoogleFallbackRow,
+                           AutoOrganizeRow, AutoOrganizeModal, icons)
+  lib/                     bookmarks.ts, favicon.ts, tabs.ts, platform.ts, rtl.ts, selection.ts,
+                           autoOrganize.ts (dry-run engine), autoOrganizeApply.ts (batched writes)
+  constants/               category-rules.ts — Auto-Organize's Weighted Scoring Engine rules
   styles/                  Sass partials (design tokens, layout)
   style.scss              Sass entry point
 ```
@@ -78,3 +88,4 @@ src/
 
 - The `⌘E` / `Ctrl+E` shortcut is registered as a custom `commands` entry (not the built-in `_execute_action`) with a background listener calling `chrome.action.openPopup()`, since `_execute_action` shortcuts aren't reliably honored on macOS.
 - Chrome only applies a `suggested_key` the first time a command is registered. If you change the shortcut in `package.json` after the extension has already been loaded once, you'll need to rebind it manually at `chrome://extensions/shortcuts`.
+- Unlike `⌘E`/`Ctrl+E`, `⌘⇧O`/`Ctrl+Shift+O` (Auto-Organize) isn't a registered `commands` entry — it's a normal in-page keydown handler in `popup.tsx`, since it only ever needs to work while the popup is already open.
