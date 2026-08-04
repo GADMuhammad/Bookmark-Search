@@ -211,7 +211,8 @@ const CATEGORY_RULES: CategoryRule[] = [
       "برمجة",
       "مبرمج",
       "مكتبة برمجية",
-      "Chrome Extension"
+      "Chrome Extension",
+      "Chrome"
     ],
     contextual: [
       "code",
@@ -236,7 +237,8 @@ const CATEGORY_RULES: CategoryRule[] = [
       "دالة",
       "كود",
       "أداة",
-      "Chrome Extension"
+      "Chrome Extension",
+      "Chrome"
     ]
   },
   {
