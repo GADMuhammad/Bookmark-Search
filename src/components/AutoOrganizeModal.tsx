@@ -170,7 +170,8 @@ export function AutoOrganizeModal({
             className="bm-modal-btn bm-modal-btn--ghost"
             onClick={onCancel}
             disabled={isApplying}>
-            Cancel <span className="bm-badge">Esc</span>
+            <span className="bm-modal-btn-label">Cancel</span>
+            <span className="bm-badge">Esc</span>
           </button>
           <button
             ref={confirmButtonRef}
@@ -180,11 +181,13 @@ export function AutoOrganizeModal({
             disabled={isApplying || keptCount === 0}>
             {isApplying ? (
               <>
-                <SpinnerIcon /> Organizing...
+                <SpinnerIcon />
+                <span className="bm-modal-btn-label">Organizing...</span>
               </>
             ) : (
               <>
-                Confirm &amp; Apply <span className="bm-badge">Enter</span>
+                <span className="bm-modal-btn-label">Confirm &amp; Apply</span>
+                <span className="bm-badge">Enter</span>
               </>
             )}
           </button>
