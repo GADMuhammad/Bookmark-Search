@@ -174,7 +174,6 @@ const CATEGORY_RULES: CategoryRule[] = [
       "ai",
       "chatbot",
       "CS50",
-      "Computer Science",
       "frontend",
       "backend",
       "machine learning",
@@ -252,6 +251,7 @@ const CATEGORY_RULES: CategoryRule[] = [
       "pluralsight.com",
       "skillshare.com",
       "udacity.com",
+      "Computer Science",
       "freecodecamp.org",
       "codecademy.com",
       "brilliant.org",
@@ -262,7 +262,9 @@ const CATEGORY_RULES: CategoryRule[] = [
       "egghead.io",
       "scrimba.com",
       "zerotomastery.io",
-      "cambly.com"
+      "cambly.com",
+      "maximilian-schwarzmueller.com",
+      "jonas.io"
     ],
     keywords: [
       "course",

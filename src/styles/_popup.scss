@@ -545,6 +545,24 @@
   flex-direction: column;
   gap: 2px;
   margin-bottom: 12px;
+  // max-height: 320px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bm-scrollbar-thumb) transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--bm-scrollbar-thumb);
+    border-radius: 10px;
+  }
 }
 
 .bm-modal-group {

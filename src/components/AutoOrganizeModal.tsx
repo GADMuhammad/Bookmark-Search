@@ -46,13 +46,26 @@ export function AutoOrganizeModal({
   onCancel
 }: AutoOrganizeModalProps) {
   const confirmButtonRef = useRef<HTMLButtonElement>(null)
+  const groupsScrollRef = useRef<HTMLDivElement>(null)
+  const groupRowRefs = useRef<Map<string, HTMLDivElement>>(new Map())
   const [expandedCategoryId, setExpandedCategoryId] = useState<string | null>(
     null
   )
 
   useEffect(() => {
-    confirmButtonRef.current?.focus()
+    // preventScroll: without it, focusing a button near the bottom of the
+    // category list makes the browser auto-scroll the modal down to reveal
+    // it, hiding the title and top categories the instant the modal opens.
+    confirmButtonRef.current?.focus({ preventScroll: true })
+    if (groupsScrollRef.current) groupsScrollRef.current.scrollTop = 0
   }, [])
+
+  useEffect(() => {
+    if (!expandedCategoryId) return
+    groupRowRefs.current
+      .get(expandedCategoryId)
+      ?.scrollIntoView({ behavior: "smooth", block: "nearest" })
+  }, [expandedCategoryId])
 
   // Capture phase so the modal's Enter/Esc win over popup.tsx's own global
   // shortcut handler (search-clear on Esc, etc.) while the modal is open.
@@ -112,11 +125,17 @@ export function AutoOrganizeModal({
           {result.groups.length} folder{result.groups.length === 1 ? "" : "s"}.
         </p>
 
-        <div className="bm-modal-groups">
+        <div className="bm-modal-groups" ref={groupsScrollRef}>
           {result.groups.map((group) => {
             const isExpanded = expandedCategoryId === group.category
             return (
-              <div key={group.category} className="bm-modal-group">
+              <div
+                key={group.category}
+                className="bm-modal-group"
+                ref={(el) => {
+                  if (el) groupRowRefs.current.set(group.category, el)
+                  else groupRowRefs.current.delete(group.category)
+                }}>
                 <button
                   type="button"
                   className="bm-modal-group-toggle"
