@@ -8,9 +8,12 @@ export type CategoryType =
   | "Courses & Learning"
   | "Developer Tools"
   | "Productivity & Tools"
+  | "Google Products"
+  | "Jobs & Career"
   | "Shopping & E-Commerce"
   | "Media & Entertainment"
   | "Reading & Knowledge"
+  | "Religious"
   | "Finance & Business"
   | "Uncategorized"
 
@@ -20,9 +23,12 @@ export const CATEGORY_ORDER: Exclude<CategoryType, "Uncategorized">[] = [
   "Developer Tools",
   "Courses & Learning",
   "Productivity & Tools",
+  "Google Products",
+  "Jobs & Career",
   "Social Media",
   "Media & Entertainment",
   "Reading & Knowledge",
+  "Religious",
   "Shopping & E-Commerce",
   "Finance & Business"
 ]
@@ -35,7 +41,7 @@ export const SCORE_WEIGHTS = {
 
 // Bookmarks scoring below this against every category fall back to
 // "Uncategorized" rather than being force-fit into the closest match.
-export const MIN_SCORE = 3
+export const MIN_SCORE = 2
 
 interface CategoryRule {
   category: Exclude<CategoryType, "Uncategorized">
@@ -105,7 +111,47 @@ const CATEGORY_RULES: CategoryRule[] = [
       "cloud.google.com",
       "azure.microsoft.com",
       "atlassian.com",
-      "jira.com"
+      "jira.com",
+      "nextjs.org",
+      "react.dev",
+      "reactjs.org",
+      "tailwindcss.com",
+      "shadcn.com",
+      "ui.shadcn.com",
+      "radix-ui.com",
+      "framer.com",
+      "tanstack.com",
+      "vitejs.dev",
+      "plasmo.com",
+      "lucide.dev",
+      "svgl.app",
+      "bundlephobia.com",
+      "css-tricks.com",
+      "smashingmagazine.com",
+      "hashnode.dev",
+      "web.dev",
+      "typescriptlang.org",
+      "expressjs.com",
+      "nestjs.com",
+      "prisma.io",
+      "drizzle.team",
+      "graphql.org",
+      "uiverse.io",
+      "fontawesome.com",
+      "color-hex.com",
+      "vercel.app",
+      "claude.com",
+      "bun.sh",
+      "raycast.com",
+      "crxjs.dev",
+      "mantine.dev",
+      "gsap.com",
+      "zod.dev",
+      "authjs.dev",
+      "exercism.org",
+      "unsplash.com",
+      "monkeytype.com",
+      "hostinger.com"
     ],
     keywords: [
       "react",
@@ -126,8 +172,44 @@ const CATEGORY_RULES: CategoryRule[] = [
       "ai",
       "chatbot",
       "machine learning",
+      "nextjs",
+      "next.js",
+      "vite",
+      "supabase",
+      "shadcn",
+      "radix",
+      "framer",
+      "motion",
+      "tanstack",
+      "zustand",
+      "redux",
+      "plasmo",
+      "component",
+      "components",
+      "hooks",
+      "cheatsheet",
+      "regex",
+      "svg",
+      "icons",
+      "ui",
+      "ux",
+      "design system",
+      "extension",
+      "manifest",
+      "vscode",
+      "prettier",
+      "eslint",
+      "json",
+      "authentication",
+      "mockup",
+      "resize",
+      "open source",
+      "software",
+      "technology",
       "برمجة",
-      "مبرمج"
+      "مبرمج",
+      "مكتبة",
+      "ذكاء اصطناعي"
     ],
     contextual: [
       "code",
@@ -139,8 +221,19 @@ const CATEGORY_RULES: CategoryRule[] = [
       "server",
       "hosting",
       "cloud",
+      "docs",
+      "doc",
+      "documentation",
+      "guide",
+      "template",
+      "starter",
+      "boilerplate",
+      "generator",
+      "tool",
+      "utility",
       "دالة",
-      "كود"
+      "كود",
+      "أداة"
     ]
   },
   {
@@ -158,15 +251,32 @@ const CATEGORY_RULES: CategoryRule[] = [
       "brilliant.org",
       "duolingo.com",
       "masterclass.com",
-      "scholar.google.com"
+      "scholar.google.com",
+      "frontendmasters.com",
+      "egghead.io",
+      "scrimba.com",
+      "zerotomastery.io",
+      "cambly.com"
     ],
     keywords: [
       "course",
       "tutorial",
       "bootcamp",
       "lesson",
+      "learn",
+      "learning",
+      "academy",
+      "education",
+      "university",
+      "mentor",
+      "school",
       "دورة",
+      "دورات",
       "تعلم",
+      "تعليم",
+      "دراسة",
+      "مدرسة",
+      "أكاديمي",
       "كورس"
     ],
     contextual: ["lecture", "quiz", "certificate", "module", "شرح"]
@@ -199,7 +309,8 @@ const CATEGORY_RULES: CategoryRule[] = [
       "monday.com",
       "evernote.com",
       "zoom.us",
-      "teams.microsoft.com"
+      "teams.microsoft.com",
+      "loom.com"
     ],
     keywords: [
       "productivity",
@@ -211,10 +322,64 @@ const CATEGORY_RULES: CategoryRule[] = [
       "presentation",
       "document",
       "email",
+      "dashboard",
+      "convert",
+      "pdf",
       "إنتاجية",
       "مهام"
     ],
     contextual: ["schedule", "reminder", "plan", "organize", "تنظيم"]
+  },
+  {
+    category: "Google Products",
+    domains: [
+      "google.com",
+      "maps.google.com",
+      "translate.google.com",
+      "gemini.google.com",
+      "photos.google.com",
+      "news.google.com",
+      "play.google.com",
+      "chrome.google.com",
+      "fonts.google.com",
+      "one.google.com",
+      "pay.google.com",
+      "earth.google.com",
+      "myaccount.google.com"
+    ],
+    keywords: [
+      "google maps",
+      "google translate",
+      "google gemini",
+      "google earth"
+    ],
+    contextual: []
+  },
+  {
+    category: "Jobs & Career",
+    domains: [
+      "glassdoor.com",
+      "indeed.com",
+      "wellfound.com",
+      "greenhouse.io",
+      "bayt.com",
+      "gulftalent.com",
+      "flowcv.com",
+      "ziprecruiter.com",
+      "monster.com"
+    ],
+    keywords: [
+      "jobs",
+      "job search",
+      "career",
+      "careers",
+      "hiring",
+      "resume",
+      "recruiter",
+      "وظائف",
+      "توظيف"
+    ],
+    contextual: ["cv", "salary", "interview", "applicant"]
   },
   {
     category: "Social Media",
@@ -235,6 +400,7 @@ const CATEGORY_RULES: CategoryRule[] = [
       "messenger.com",
       "tumblr.com",
       "mastodon.social",
+      "qabilah.com",
       "quora.com"
     ],
     keywords: [
@@ -277,6 +443,7 @@ const CATEGORY_RULES: CategoryRule[] = [
       "series",
       "anime",
       "podcast",
+      "subtitle",
       "فيلم",
       "مسلسل",
       "اغاني"
@@ -310,10 +477,52 @@ const CATEGORY_RULES: CategoryRule[] = [
       "book",
       "news",
       "magazine",
+      "dictionary",
       "مقال",
-      "كتاب"
+      "كتاب",
+      "للنشر والتوزيع",
+      "المعرفة",
+      "كتب"
     ],
     contextual: ["read", "story", "journal", "paper", "قراءة"]
+  },
+  {
+    category: "Religious",
+    domains: [
+      "islamqa.info",
+      "islamweb.net",
+      "dorar.net",
+      "binbaz.org.sa",
+      "islamway.net",
+      "quran.com",
+      "sunnah.com",
+      "islamhouse.com"
+    ],
+    keywords: [
+      "islamic",
+      "muslim",
+      "quran",
+      "sheikh",
+      "halal",
+      "fiqh",
+      "fatwa",
+      "hadith",
+      "الشيخ",
+      "قرآن",
+      "القرآن",
+      "إسلامي",
+      "فقه",
+      "فتوى",
+      "شرعي",
+      "شرعية",
+      "خطيب",
+      "ابن باز",
+      "بن باز",
+      "بن عثيمين",
+      "ابن عثيمين",
+      "الله"
+    ],
+    contextual: ["mosque", "prayer", "دعاء", "صلاة", "دين"]
   },
   {
     category: "Shopping & E-Commerce",
@@ -337,7 +546,7 @@ const CATEGORY_RULES: CategoryRule[] = [
       "jumia.com",
       "shopify.com"
     ],
-    keywords: ["shop", "store", "cart", "deal", "buy", "تسوق", "متجر"],
+    keywords: ["shop", "store", "cart", "deal", "buy", "تسوق", "متجر", "محل"],
     contextual: ["discount", "sale", "order", "delivery", "price", "شحن"]
   },
   {
@@ -371,17 +580,29 @@ const CATEGORY_RULES: CategoryRule[] = [
       "bank",
       "loan",
       "credit",
+      "pricing",
+      "billing",
       "مالية",
-      "استثمار"
+      "استثمار",
+      "اقتصاد"
     ],
     contextual: ["payment", "tax", "crypto", "stock", "ضريبة"]
   }
 ]
 
+function stripWww(domain: string): string {
+  return domain.replace(/^www\./, "")
+}
+
 function domainMatchesRule(domain: string, ruleDomains: string[]): boolean {
-  return ruleDomains.some(
-    (ruleDomain) => domain === ruleDomain || domain.endsWith(`.${ruleDomain}`)
-  )
+  const normalizedDomain = stripWww(domain)
+  return ruleDomains.some((ruleDomain) => {
+    const normalizedRuleDomain = stripWww(ruleDomain)
+    return (
+      normalizedDomain === normalizedRuleDomain ||
+      normalizedDomain.endsWith(`.${normalizedRuleDomain}`)
+    )
+  })
 }
 
 function scoreForRule(
