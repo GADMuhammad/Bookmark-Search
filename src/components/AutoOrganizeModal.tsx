@@ -46,8 +46,8 @@ export function AutoOrganizeModal({
   onCancel
 }: AutoOrganizeModalProps) {
   const confirmButtonRef = useRef<HTMLButtonElement>(null)
-  const [expandedCategories, setExpandedCategories] = useState<Set<string>>(
-    new Set()
+  const [expandedCategoryId, setExpandedCategoryId] = useState<string | null>(
+    null
   )
 
   useEffect(() => {
@@ -90,12 +90,7 @@ export function AutoOrganizeModal({
   )
 
   function toggleCategory(category: string) {
-    setExpandedCategories((prev) => {
-      const next = new Set(prev)
-      if (next.has(category)) next.delete(category)
-      else next.add(category)
-      return next
-    })
+    setExpandedCategoryId((prev) => (prev === category ? null : category))
   }
 
   return (
@@ -119,7 +114,7 @@ export function AutoOrganizeModal({
 
         <div className="bm-modal-groups">
           {result.groups.map((group) => {
-            const isExpanded = expandedCategories.has(group.category)
+            const isExpanded = expandedCategoryId === group.category
             return (
               <div key={group.category} className="bm-modal-group">
                 <button
