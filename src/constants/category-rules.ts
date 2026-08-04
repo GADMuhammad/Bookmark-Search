@@ -52,14 +52,16 @@ interface CategoryRule {
 
 // Character-class-based Arabic normalization. Arabic has no letter casing,
 // so `/i` is meaningless for it — spelling variants (e.g. أ/إ/آ/ا, ة/ه,
-// ي/ى) are what actually cause missed matches, so they're folded to one
-// canonical form here instead.
+// ي/ى) and optional diacritics (تشكيل) are what actually cause missed
+// matches, so they're stripped/folded to one canonical form here instead.
+const ARABIC_DIACRITICS = /[ً-ْـ]/g
 const ARABIC_ALEF = /[أإآا]/g
 const ARABIC_TEH_HEH = /[ةه]/g
 const ARABIC_YEH = /[ييى]/g
 
 export function normalizeArabic(text: string): string {
   return text
+    .replace(ARABIC_DIACRITICS, "")
     .replace(ARABIC_ALEF, "ا")
     .replace(ARABIC_TEH_HEH, "ه")
     .replace(ARABIC_YEH, "ي")
@@ -171,6 +173,10 @@ const CATEGORY_RULES: CategoryRule[] = [
       "sql",
       "ai",
       "chatbot",
+      "CS50",
+      "Computer Science",
+      "frontend",
+      "backend",
       "machine learning",
       "nextjs",
       "next.js",
@@ -277,6 +283,8 @@ const CATEGORY_RULES: CategoryRule[] = [
       "دراسة",
       "مدرسة",
       "أكاديمي",
+      "ادرس",
+      "الدراسة",
       "كورس"
     ],
     contextual: ["lecture", "quiz", "certificate", "module", "شرح"]
