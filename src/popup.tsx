@@ -126,7 +126,7 @@ export default function popup() {
   }, [])
 
   const trimmedQuery: string = query.trim().toLowerCase()
-  const hasQuery: boolean = trimmedQuery.length > 0
+  const hasQuery: boolean = !!trimmedQuery.length
 
   const filteredBookmarks: Bookmark[] = useMemo(() => {
     if (!hasQuery) return bookmarks
@@ -306,12 +306,14 @@ export default function popup() {
           )}
         </div>
 
-        {modifierHeld ? (
+        {modifierHeld && (
           <AutoOrganizeRow
             shortcutLabel={shiftShortcutLabel("O")}
             onTrigger={handleTriggerAutoOrganize}
           />
-        ) : (
+        )}
+
+        {!modifierHeld && hasQuery && (
           <GoogleFallbackRow
             query={query.trim()}
             shortcutLabel={googleShortcut}

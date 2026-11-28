@@ -30,9 +30,7 @@ export function GoogleFallbackRow({
         </span>
         <span className="bm-google-label" dir="auto">
           Search Google for &quot;
-          <span className="bm-google-query">
-            {hasQuery ? query : "bookmarks"}
-          </span>
+          <span className="bm-google-query">{query}</span>
           &quot;
         </span>
         <span className="bm-badge">{shortcutLabel}</span>
